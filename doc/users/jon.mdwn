@@ -23,7 +23,7 @@ recorded here;
 [[todo/reconsider jquery]];
 [[todo/move_doc__47__style.css]] in order to enable dark mode on
 <ikiwiki.info>;
-an approach for [[mastodon comments]];
+an approach for [[todo/mastodon comments]];
 
 ## historic
 
