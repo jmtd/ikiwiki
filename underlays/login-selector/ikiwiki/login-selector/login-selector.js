@@ -39,12 +39,13 @@ var selector = {
 	
     init: function(input_id, login_methods, othersignin_id, othersignin_label) {
         
-        var selector_btns = $('#login_btns');
+	var selector_btns = document.getElementById('login_btns');
         
         this.input_id = input_id;
         
-        $('#login_choice').show();
-        $('#login_input_area').empty();
+	document.getElementById('login_input_area').textContent = '';
+	// show element; override display:none
+	document.getElementById('login_choice').style.display = 'block';
         
         // add box for each selection
 	if (login_methods['openid']) {
@@ -73,10 +74,10 @@ var selector = {
 			' ' + this.othersignin_label +
 			'</a>'
 		);
-		$('#'+this.othersignin_id).hide();
+		document.getElementById(this.othersignin_id).style.display = 'none';
 	}
 
-        $('#login_selector_form').submit(this.submit);
+	document.getElementById('login_selector_form').addEventListener('submit', this.submit);
         
         var box_id = this.readCookie();
         if (box_id) {
@@ -105,14 +106,14 @@ var selector = {
 
 	if (box_id == 'othersignin') {
 	    	this.highlight(box_id);
-		$('#login_input_area').empty();
-		$('#'+this.othersignin_id).show();
+		document.getElementById('login_input_area').textContent = '';
+		document.getElementById(this.othersignin_id).style.display = 'block';
 		this.setCookie(box_id);
 		return;
 	}
 	else {
 		if (this.othersignin_id) {
-			$('#'+this.othersignin_id).hide();
+			document.getElementById(this.othersignin_id).style.display = 'none';
 		}
 	}
 
@@ -132,9 +133,9 @@ var selector = {
 			this.useInputBox(selection);
 		} else {
 			this.setCookie('');
-			$('#login_input_area').empty();
+			document.getElementById('login_input_area').textContent = '';
 			if (! onload) {
-				$('#login_selector_form').submit();
+				document.getElementById('login_selector_form').submit();
 			}
 		}
     },
@@ -142,7 +143,8 @@ var selector = {
     submit: function() {
     	var url = selector.selection_url; 
     	if (url) {
-    		url = url.replace('{username}', $('#entry').val());
+		var eval = document.getElementById('entry').val();
+		url = url.replace('{username}', eval);
     		selector.setOpenIdUrl(url);
     	}
 	else {
@@ -156,17 +158,21 @@ var selector = {
     },
     setOpenIdUrl: function (url) {
     
-	var hidden = $('#'+this.input_id);
+	var hidden = document.getElementById(this.input_id);
 	if (hidden.length > 0) {
 		hidden.value = url;
     	} else {
-		$('#login_selector_form').append('<input style="display:none" id="' + this.input_id + '" name="' + this.input_id + '" value="'+url+'"/>');
+		var inp = document.createElement('input');
+		inp.style.display =  'none';
+		inp.id = inp.name = this.input_id;
+		inp.value = url;
+		document.getElementById('login_selector_form').appendChild(inp);
     	}
     },
     highlight: function (box_id) {
     	
     	// remove previous highlight.
-    	var highlight = $('#login_highlight');
+    	var highlight = document.getElementById('login_highlight');
     	if (highlight) {
     		highlight.replaceWith($('#login_highlight a')[0]);
     	}
@@ -193,7 +199,7 @@ var selector = {
     },
     useInputBox: function (selection) {
    	
-		var input_area = $('#login_input_area');
+		var input_area = document.getElementById('login_input_area');
 		
 		var html = '';
 		var id = selection['name']+'_entry';
@@ -208,10 +214,9 @@ var selector = {
 		html += '<input id="'+id+'" type="text" name="'+id+'" />' + 
 					'<input id="selector_submit" type="submit" value="Login"/>';
 		
-		input_area.empty();
-		input_area.append(html);
+		input_area.innerHTML = html;
 
-		$('#'+id).focus();
+		document.getElementById(id).focus();
     },
     setAjaxHandler: function (ajaxFunction) {
     	this.ajaxHandler = ajaxFunction;

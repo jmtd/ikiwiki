@@ -1,7 +1,7 @@
 <script type="text/javascript" src="ikiwiki/jquery.min.js"></script>
 <script type="text/javascript" src="ikiwiki/login-selector/login-selector.js"></script>
 <script type="text/javascript">
-$(document).ready(function() {
+document.addEventListener("DOMContentLoaded", function() {
 	selector.init(
 		'openid_identifier',
 		{
@@ -17,7 +17,9 @@ $(document).ready(function() {
 <form action="<TMPL_VAR CGIURL>" method="get" id="login_selector_form">
 	<div>
 		<script>
-		$('fieldset').append("<legend>Select login method</legend>");
+		document.querySelectorAll('fieldset').forEach(input => {
+			input.innerHTML = "<legend>Select login method</legend>";
+		});
 		</script>
 		
 		<input type="hidden" name="do" value="signin" />
