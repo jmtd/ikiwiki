@@ -18,3 +18,10 @@ That's what I did on the [donation page of Tails](https://gitlab.tails.boum.org/
 > If, instead, you have actually got a patch for the IkiWiki parser, please post it and I can take a
 > look: I'm not an IkiWiki maintainer but I can review it and give my opinion at least. If that's the
 > case, please share it, and re-add `\[[!tag patch]]`. Thanks! *—[[Jon]], 2020-10-13*
+
+----
+
+There's a solution for this already at [[ikiwiki/directive/meta]]: one of the examples given is `\[[!meta name="twitter:card" content="..."`
+which would result in `<meta name="twitter:card"...`.
+[[done]].
+*— [[Jon]], 2025-09-11*.
