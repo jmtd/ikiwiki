@@ -22,8 +22,13 @@ triage all the Debian bugs and make sure upstream issues are forwarded to issues
 recorded here;
 [[todo/reconsider jquery]];
 [[todo/move_doc__47__style.css]] in order to enable dark mode on
-<ikiwiki.info>;
+<https://ikiwiki.info>;
 an approach for [[todo/mastodon comments]];
+maintain the project’s stability and backwards compatibility for existing users;
+make ikiwiki more attractive to people looking for SSGs;
+more prominent / support bits and pieces from IndieWeb;
+shrink the delta between ikiwiki and the opinionated-ikiwiki container:
+make setuid  wrappers optional.
 
 ## historic
 
