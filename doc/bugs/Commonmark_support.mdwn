@@ -62,4 +62,5 @@ Patch: <https://github.com/jmtd/ikiwiki/commit/c76eeac8152604ce3d7d1672fe404c8ee
 > -- j@ustink.org 2024-06-29
 
 >> Embarrassingly, yes. I've just (re-)confirmed this with libcmark0.30.2 and libcommonmark-perl 0.310100-1.
+>> I should have a fix pushed tonight or Tomorrow.
 >> &mdash; *[[Jon]], 2025-09-12*
