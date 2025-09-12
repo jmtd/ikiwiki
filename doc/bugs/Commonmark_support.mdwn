@@ -60,3 +60,6 @@ Patch: <https://github.com/jmtd/ikiwiki/commit/c76eeac8152604ce3d7d1672fe404c8ee
 > I don't have a different system to compare if it's specific to the Fedora packages. Did you face this problem?
 >
 > -- j@ustink.org 2024-06-29
+
+>> Embarrassingly, yes. I've just (re-)confirmed this with libcmark0.30.2 and libcommonmark-perl 0.310100-1.
+>> &mdash; *[[Jon]], 2025-09-12*
