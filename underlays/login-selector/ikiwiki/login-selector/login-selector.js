@@ -7,6 +7,7 @@ This code is licenced under the New BSD License.
 
 var selections_email_large = {
     email: {
+        id: 'email',
         name: 'Email',
 	icon: 'wikiicons/email.png',
         label: 'Enter your email address:',
@@ -15,6 +16,7 @@ var selections_email_large = {
 };
 var selections_openid_large = {
     openid: {
+        id: 'openid',
         name: 'OpenID',
 	icon: 'wikiicons/openidlogin-bg.png',
         label: 'Enter your OpenID:',
@@ -50,12 +52,12 @@ var selector = {
         // add box for each selection
 	if (login_methods['openid']) {
 	        for (id in selections_openid_large) {
-			selector_btns.append(this.getBoxHTML(selections_openid_large[id], 'large'));
+			selector_btns.append(this.getBoxHTML(selections_openid_large[id]));
 		}
 	}
 	if (login_methods['email']) {
 		for (id in selections_email_large) {
-			selector_btns.prepend(this.getBoxHTML(selections_email_large[id], 'large'));
+			selector_btns.prepend(this.getBoxHTML(selections_email_large[id]));
 		}
 	}
 
@@ -67,13 +69,11 @@ var selector = {
 	}
 	if (othersignin_id != "") {
 		this.othersignin_id=othersignin_id;
-           	selector_btns.prepend( // XXX: these need to be DOM elements
-        		'<a href="javascript: selector.signin(\'othersignin\');"' +
-        		'class="othersignin login_large_btn">' +
-			'<img alt="" width="16" height="16" src="favicon.ico" />' +
-			' ' + this.othersignin_label +
-			'</a>'
-		);
+		selector_btns.prepend(this.getBoxHTML({
+			id:    'othersignin',
+			name:  this.othersignin_label,
+			icon:  'favicon.ico',
+		}));
 		document.getElementById(this.othersignin_id).style.display = 'none';
 	}
 
@@ -84,26 +84,20 @@ var selector = {
         	this.signin(box_id, true);
         }
     },
-    getBoxHTML: function(selection, box_size) {
+    getBoxHTML: function(selection) {
 	var a = document.createElement('a');
 	var img = document.createElement('img');
 
-	if (box_size != 'large') {
-		a.title = selection["name"];
-	}
-
-        var box_id = selection["name"].toLowerCase();
-	a.href = "javascript: selector.signin('"+ box_id +"');";
-	a.setAttribute('class', box_id + ' login_' + box_size + '_btn');
+        var box_id = selection["id"];
+	a.onclick = function() { selector.signin(box_id); };
+	a.classList.add(box_id, 'login_large_btn');
 
 	img.alt = "";
 	img.width = img.height = 16;
 	img.src = selection["icon"];
 
 	a.appendChild(img);
-	if (box_size == 'large') {
-		a.appendChild(document.createTextNode(' ' + selection["name"]));
-	}
+	a.appendChild(document.createTextNode(' ' + selection["name"]));
 
 	return a;
     },
