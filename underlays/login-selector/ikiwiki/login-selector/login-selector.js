@@ -5,25 +5,22 @@ http://code.google.com/p/openid-selector/
 This code is licenced under the New BSD License.
 */
 
-var selections_email_large = {
-    email: {
-        id: 'email',
-        name: 'Email',
-	icon: 'wikiicons/email.png',
-        label: 'Enter your email address:',
-        url: null
-    }
+var selections = {
+	email: {
+		id: 'email',
+		name: 'Email',
+		icon: 'wikiicons/email.png',
+		label: 'Enter your email address:',
+		url: null
+	},
+	openid: {
+		id: 'openid',
+		name: 'OpenID',
+		icon: 'wikiicons/openidlogin-bg.png',
+		label: 'Enter your OpenID:',
+		url: null
+	}
 };
-var selections_openid_large = {
-    openid: {
-        id: 'openid',
-        name: 'OpenID',
-	icon: 'wikiicons/openidlogin-bg.png',
-        label: 'Enter your OpenID:',
-        url: null
-    }
-};
-var selections = $.extend({}, selections_email_large, selections_openid_large);
 
 var selector = {
 
@@ -51,14 +48,10 @@ var selector = {
         
         // add box for each selection
 	if (login_methods['openid']) {
-	        for (id in selections_openid_large) {
-			selector_btns.append(this.getBoxHTML(selections_openid_large[id]));
-		}
+		selector_btns.append(this.getBoxHTML(selections['openid']));
 	}
 	if (login_methods['email']) {
-		for (id in selections_email_large) {
-			selector_btns.prepend(this.getBoxHTML(selections_email_large[id]));
-		}
+		selector_btns.prepend(this.getBoxHTML(selections['email']));
 	}
 
 	if (othersignin_label != "") {
