@@ -69,7 +69,7 @@ input#searchbox
 .login_large_btn {
   background-color: Canvas;
 }
-#login_highlight  {
+.login_highlight  {
   background-color: CanvasText;
 }
 

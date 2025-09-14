@@ -78,6 +78,7 @@ var selector = {
         }
     },
     getBoxHTML: function(selection) {
+	var div = document.createElement('div');
 	var a = document.createElement('a');
 	var img = document.createElement('img');
 
@@ -92,7 +93,8 @@ var selector = {
 	a.appendChild(img);
 	a.appendChild(document.createTextNode(' ' + selection["name"]));
 
-	return a;
+	div.appendChild(a);
+	return div;
     },
     /* selection image click */
     signin: function(box_id, onload) {
@@ -163,14 +165,14 @@ var selector = {
     	}
     },
     highlight: function (box_id) {
-    	
-    	// remove previous highlight.
-    	var highlight = document.getElementById('login_highlight');
-    	if (highlight) {
-    		highlight.replaceWith($('#login_highlight a')[0]);
-    	}
-    	// add new highlight.
-    	$('.'+box_id).wrap('<div id="login_highlight"></div>');
+	for (elem of document.getElementsByClassName('login_large_btn')) {
+		var div = elem.parentElement;
+		if(elem.classList.contains(box_id)) {
+			div.classList.add('login_highlight');
+		} else {
+			div.classList.remove('login_highlight');
+		}
+	}
     },
     setCookie: function (value) {
     
