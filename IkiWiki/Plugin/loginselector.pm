@@ -77,7 +77,6 @@ sub login_selector {
 
 sub import {
 	add_underlay("login-selector");
-	add_underlay("jquery");
 	hook(type => "getsetup", id => "loginselector",  call => \&getsetup);
 	hook(type => "checkconfig", id => "loginselector", call => \&checkconfig);
 	hook(type => "auth", id => "loginselector", call => \&authstub);
