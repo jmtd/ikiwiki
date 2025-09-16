@@ -16,12 +16,6 @@ document.addEventListener("DOMContentLoaded", function() {
 
 <form action="<TMPL_VAR CGIURL>" method="get" id="login_selector_form">
 	<div>
-		<script>
-		document.querySelectorAll('fieldset').forEach(input => {
-			input.innerHTML = "<legend>Select login method</legend>";
-		});
-		</script>
-		
 		<input type="hidden" name="do" value="signin" />
 		<input type="hidden" name="action" value="verify" />
 		<div id="login_choice">
