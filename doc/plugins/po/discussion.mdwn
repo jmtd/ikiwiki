@@ -234,7 +234,7 @@ translated with gettext, using [po4a](http://po4a.alioth.debian.org/).
 More information:
 
 * It can be found in my "po" branch:
-  `git clone git://gaffer.ptitcanardnoir.org/ikiwiki.git`
+  https://gitlab.com/intrigeri/ikiwiki/-/tree/po
 * It is self-contained, *i.e.* it does not modify ikiwiki core at all.
 * It is documented (including TODO and plans for next work steps) in
   `doc/plugins/po.mdwn`, which can be found in the same branch.
