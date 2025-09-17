@@ -22,3 +22,13 @@ Since this is core functionality, it can hardly be done without touching the cor
 Alternatively, I guess it *could* be possible to have a format plugin that would *parse* the HTML page, extract CSS and JS resources and replace them with an aggregated copy, but that seems like a really crude hack. Furthermore, there are many different ways Javascript is included into the page right now, and it is not done consistently. For example, [[plugins/osm]] includes it near the end of the page while [[plugins/toggle]] includes it on top, with different regexes that do not match the same way and break differently. Refactoring this would help in making the code more maintainable...
 
 Thanks! --[[anarcat]]
+
+----
+
+I think this could be wrapped up with some other Javascript management
+issues (see [[todo/javascript management]]). I just wanted to note that
+for [[plugins/toggle]] specifically, we might be able to replace many
+of its uses with HTML `<details>`, although the toggle plugin has the
+(probably rarely used but frustratingly available) ability to have the
+toggle and the thing being toggled in different parts of a page.
+*— [[Jon]], 2025-09-17*
