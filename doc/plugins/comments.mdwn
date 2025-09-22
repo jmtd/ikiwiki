@@ -41,6 +41,11 @@ There are some global options for the setup file:
   specify a name for themselves, and the \[[!meta author]] and
   \[[!meta authorurl]] directives will not be overridden by the comments
   plugin
+* `comments_allowformats`: if defined (default undefined), comments must
+  be written in a format within the specified string. The corresponding
+  format plugin must also be enabled. E.g. `comments_allowformats: txt mdwn`
+  restricts comments to [[plain text|plugins/txt]] and [[markdown|plugins/mdwn]],
+  assuming those plugins are enabled.
 
 ## comment moderation
 
