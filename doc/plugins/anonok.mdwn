@@ -16,4 +16,4 @@ The plugin has a configuration setting, `anonok_pagespec`. This
 If you're using the [[comments]] plugin, you can allow anonymous comments
 to be posted by setting:
 
-	anonok_pagespec => "postcomment(*)"
+	anonok_pagespec: postcomment(*)
