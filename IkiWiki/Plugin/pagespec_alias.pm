@@ -8,7 +8,6 @@ package IkiWiki::Plugin::pagespec_alias;
 use warnings;
 use strict;
 use IkiWiki '3.00';
-use File::Basename;
 
 sub import {
   hook(type => "getsetup", id=> "pagespec_alias", call => \&getsetup);
