@@ -53,7 +53,6 @@ sub checkconfig () {
 
 sub define_aliases () {
     no strict 'refs';
-    no warnings 'redefine';
 
     foreach my $key (keys %{$config{pagespec_aliases}}) {
         error(gettext("Only word-characters are permitted in PageSpec aliases"))
