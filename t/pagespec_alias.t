@@ -2,7 +2,7 @@
 package IkiWiki;
 use warnings;
 use strict;
-use Test::More tests => 13;
+use Test::More tests => 14;
 
 # We check for English error messages
 $ENV{LC_ALL} = 'C';
@@ -26,6 +26,7 @@ sub clean {
 }
 
 is(checkconfig(), 1, "checkconfig passes");
+is(checkconfig(), 1, "checkconfig passes a second time");
 
 ok(  pagespec_match("bar", "foo()"), "alias correctly matches");
 ok(! pagespec_match("bar", "baz()"), "alias correctly doesn't match");
