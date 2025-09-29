@@ -5,23 +5,22 @@ http://code.google.com/p/openid-selector/
 This code is licenced under the New BSD License.
 */
 
-var selections_email_large = {
-    email: {
-        name: 'Email',
-	icon: 'wikiicons/email.png',
-        label: 'Enter your email address:',
-        url: null
-    }
+var selections = {
+	email: {
+		id: 'email',
+		name: 'Email',
+		icon: 'wikiicons/email.png',
+		label: 'Enter your email address:',
+		url: null
+	},
+	openid: {
+		id: 'openid',
+		name: 'OpenID',
+		icon: 'wikiicons/openidlogin-bg.png',
+		label: 'Enter your OpenID:',
+		url: null
+	}
 };
-var selections_openid_large = {
-    openid: {
-        name: 'OpenID',
-	icon: 'wikiicons/openidlogin-bg.png',
-        label: 'Enter your OpenID:',
-        url: null
-    }
-};
-var selections = $.extend({}, selections_email_large, selections_openid_large);
 
 var selector = {
 
@@ -39,23 +38,20 @@ var selector = {
 	
     init: function(input_id, login_methods, othersignin_id, othersignin_label) {
         
-        var selector_btns = $('#login_btns');
+	var selector_btns = document.getElementById('login_btns');
         
         this.input_id = input_id;
         
-        $('#login_choice').show();
-        $('#login_input_area').empty();
+	document.getElementById('login_input_area').textContent = '';
+	// show element; override display:none
+	document.getElementById('login_choice').style.display = 'block';
         
         // add box for each selection
 	if (login_methods['openid']) {
-	        for (id in selections_openid_large) {
-			selector_btns.append(this.getBoxHTML(selections_openid_large[id], 'large'));
-		}
+		selector_btns.append(this.getBoxHTML(selections['openid']));
 	}
 	if (login_methods['email']) {
-		for (id in selections_email_large) {
-			selector_btns.prepend(this.getBoxHTML(selections_email_large[id], 'large'));
-		}
+		selector_btns.prepend(this.getBoxHTML(selections['email']));
 	}
 
 	if (othersignin_label != "") {
@@ -66,53 +62,53 @@ var selector = {
 	}
 	if (othersignin_id != "") {
 		this.othersignin_id=othersignin_id;
-           	selector_btns.prepend(
-        		'<a href="javascript: selector.signin(\'othersignin\');"' +
-        		'class="othersignin login_large_btn">' +
-			'<img alt="" width="16" height="16" src="favicon.ico" />' +
-			' ' + this.othersignin_label +
-			'</a>'
-		);
-		$('#'+this.othersignin_id).hide();
+		selector_btns.prepend(this.getBoxHTML({
+			id:    'othersignin',
+			name:  this.othersignin_label,
+			icon:  'favicon.ico',
+		}));
+		document.getElementById(this.othersignin_id).style.display = 'none';
 	}
 
-        $('#login_selector_form').submit(this.submit);
+	document.getElementById('login_selector_form').addEventListener('submit', this.submit);
         
         var box_id = this.readCookie();
         if (box_id) {
         	this.signin(box_id, true);
         }
     },
-    getBoxHTML: function(selection, box_size) {
-	var label="";
-	var title=""
-	if (box_size == 'large') {
-		label=' ' + selection["name"];
-	}
-	else {
-		title=' title="'+selection["name"]+'"';
-	}
-        var box_id = selection["name"].toLowerCase();
-        return '<a' + title +' href="javascript: selector.signin(\''+ box_id +'\');"' +
-        		'class="' + box_id + ' login_' + box_size + '_btn">' +
-			'<img alt="" width="16" height="16" src="' + selection["icon"] + '" />' +
-			label +
-			'</a>';
-    
+    getBoxHTML: function(selection) {
+	var div = document.createElement('div');
+	var a = document.createElement('a');
+	var img = document.createElement('img');
+
+        var box_id = selection["id"];
+	a.onclick = function() { selector.signin(box_id); };
+	a.classList.add(box_id, 'login_large_btn');
+
+	img.alt = "";
+	img.width = img.height = 16;
+	img.src = selection["icon"];
+
+	a.appendChild(img);
+	a.appendChild(document.createTextNode(' ' + selection["name"]));
+
+	div.appendChild(a);
+	return div;
     },
     /* selection image click */
     signin: function(box_id, onload) {
 
 	if (box_id == 'othersignin') {
 	    	this.highlight(box_id);
-		$('#login_input_area').empty();
-		$('#'+this.othersignin_id).show();
+		document.getElementById('login_input_area').textContent = '';
+		document.getElementById(this.othersignin_id).style.display = 'block';
 		this.setCookie(box_id);
 		return;
 	}
 	else {
 		if (this.othersignin_id) {
-			$('#'+this.othersignin_id).hide();
+			document.getElementById(this.othersignin_id).style.display = 'none';
 		}
 	}
 
@@ -132,9 +128,9 @@ var selector = {
 			this.useInputBox(selection);
 		} else {
 			this.setCookie('');
-			$('#login_input_area').empty();
+			document.getElementById('login_input_area').textContent = '';
 			if (! onload) {
-				$('#login_selector_form').submit();
+				document.getElementById('login_selector_form').submit();
 			}
 		}
     },
@@ -142,7 +138,8 @@ var selector = {
     submit: function() {
     	var url = selector.selection_url; 
     	if (url) {
-    		url = url.replace('{username}', $('#entry').val());
+		var eval = document.getElementById('entry').val();
+		url = url.replace('{username}', eval);
     		selector.setOpenIdUrl(url);
     	}
 	else {
@@ -156,22 +153,26 @@ var selector = {
     },
     setOpenIdUrl: function (url) {
     
-	var hidden = $('#'+this.input_id);
+	var hidden = document.getElementById(this.input_id);
 	if (hidden.length > 0) {
 		hidden.value = url;
     	} else {
-		$('#login_selector_form').append('<input style="display:none" id="' + this.input_id + '" name="' + this.input_id + '" value="'+url+'"/>');
+		var inp = document.createElement('input');
+		inp.style.display =  'none';
+		inp.id = inp.name = this.input_id;
+		inp.value = url;
+		document.getElementById('login_selector_form').appendChild(inp);
     	}
     },
     highlight: function (box_id) {
-    	
-    	// remove previous highlight.
-    	var highlight = $('#login_highlight');
-    	if (highlight) {
-    		highlight.replaceWith($('#login_highlight a')[0]);
-    	}
-    	// add new highlight.
-    	$('.'+box_id).wrap('<div id="login_highlight"></div>');
+	for (elem of document.getElementsByClassName('login_large_btn')) {
+		var div = elem.parentElement;
+		if(elem.classList.contains(box_id)) {
+			div.classList.add('login_highlight');
+		} else {
+			div.classList.remove('login_highlight');
+		}
+	}
     },
     setCookie: function (value) {
     
@@ -193,7 +194,7 @@ var selector = {
     },
     useInputBox: function (selection) {
    	
-		var input_area = $('#login_input_area');
+		var input_area = document.getElementById('login_input_area');
 		
 		var html = '';
 		var id = selection['name']+'_entry';
@@ -208,10 +209,9 @@ var selector = {
 		html += '<input id="'+id+'" type="text" name="'+id+'" />' + 
 					'<input id="selector_submit" type="submit" value="Login"/>';
 		
-		input_area.empty();
-		input_area.append(html);
+		input_area.innerHTML = html;
 
-		$('#'+id).focus();
+		document.getElementById(id).focus();
     },
     setAjaxHandler: function (ajaxFunction) {
     	this.ajaxHandler = ajaxFunction;

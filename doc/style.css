@@ -477,7 +477,7 @@ li.L8 { list-style: upper-alpha; }
 #login_btns, #login_btns br {
 	clear: both;
 }
-#login_highlight {
+.login_highlight {
 	background-color: black;
 	float: left;
 }
