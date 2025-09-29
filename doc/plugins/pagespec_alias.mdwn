@@ -21,8 +21,3 @@ With the above, you could use the pagespec aliases such as
 
 To define a site map which excluded various page names which might be
 uninteresting to include in a site map.
-
-
-## Download
- 
- * <https://github.com/jmtd/ikiwiki/blob/pagespec-alias/IkiWiki/Plugin/pagespec_alias.pm>

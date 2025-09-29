@@ -241,3 +241,5 @@ with IkiWiki's auto-mirror-pull, the branch is here:
 > Scratch that, more work needed ☹ *— [[Jon]], 2021-01-11*
 
 >> This is really ready now. *— [[Jon]], 2021-01-13*
+
+[[done]]! *— [[Jon]], 2025-09-25*

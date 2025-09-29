@@ -1,8 +1,9 @@
 ikiwiki (3.20250912) UNRELEASED; urgency=medium
 
   * Add CommonMark support to mdwn.pm
+  * New plugin: pagespec_aliases
 
- -- Jonathan Dowland <jmtd@debian.org>  Fri, 12 Sep 2025 21:42:18 +0100
+ -- Jonathan Dowland <jmtd@debian.org>  Thu, 25 Sep 2025 21:07:47 +0100
 
 ikiwiki (3.20250501) upstream; urgency=medium
 
