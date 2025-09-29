@@ -51,3 +51,8 @@ sequester the stuff in one place. Or maybe a waste of time. I don't know!
 >> Patches in the branch detailed in the template. If anyone is prepared
 >> to give this some basic testing that would be appreciated. [[!tag patch]]
 *— [[Jon]], 2025-09-16*
+
+----
+
+I've merged the de-jqueryification of `loginselector` after performing
+some more testing. Next up, `attachment`… *— [[Jon]], 2025-09-29*
