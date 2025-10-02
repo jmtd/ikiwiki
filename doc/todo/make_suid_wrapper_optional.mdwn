@@ -57,6 +57,11 @@ Without the CGI wrapper, we might not need 1-3 (from the first list above),
 but we would need to implement 4-6, and either set up `WRAPPED_OPTIONS` or
 otherwise pass the necessary arguments.
 
-I wonder if we could move 4-6 from list 1 into `IkiWiki::CGI::cgi()`.
+I wonder if we could move 4-6 from list 1 into `IkiWiki::CGI::cgi()`. I
+guess it depends what the lock is for. It's not just a write lock, it's
+part of load management. At some point I guess mutexing the loading of
+the `perl` interpreter was worthwhile. I wonder if that's as much of a
+problem Today.  If we loaded Perl and got as far as `IkiWiki::CGI::cgi()`,
+are we still saving some heavy lifting with the lock?
 
 *— [[Jon]], 2025-10-02*
