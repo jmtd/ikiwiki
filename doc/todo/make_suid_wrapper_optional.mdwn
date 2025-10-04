@@ -34,6 +34,7 @@ wrapper.
 
 ## stuff the cgi wrapper does
 
+0. [[genwrapper hooks|plugins/write]] (used by at least [[plugins/cvs]] and [[plugins/git]])
 1. blanks the environment and selectively adds a set of variables
    back
 2. adds an encoding of the `%config` hash to the variable
