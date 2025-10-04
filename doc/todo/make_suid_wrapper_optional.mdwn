@@ -66,3 +66,17 @@ problem Today.  If we loaded Perl and got as far as `IkiWiki::CGI::cgi()`,
 are we still saving some heavy lifting with the lock?
 
 *— [[Jon]], 2025-10-02*
+
+### stuff the post-receive hook does
+
+1. takes the commitlock
+2. clears the environment and adds back `PATH`,`HOME` and `WRAPPED_OPTIONS`
+   (`'cgi' => 0`)
+3. drops real GID and real UID (the webserver's) by overwriting
+   them with the effective values (wrapper file owner)
+4. handles `wrapper_background_command` (which means handling
+   `git_wrapper_background_command`) (which are not yet documented)
+5. calls `ikiwiki` with no command-line arguments
+
+*— [[Jon]], 2025-10-04*
+
