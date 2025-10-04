@@ -67,7 +67,7 @@ are we still saving some heavy lifting with the lock?
 
 *— [[Jon]], 2025-10-02*
 
-### stuff the post-receive hook does
+## stuff the post-receive hook does
 
 1. takes the commitlock
 2. clears the environment and adds back `PATH`,`HOME` and `WRAPPED_OPTIONS`
