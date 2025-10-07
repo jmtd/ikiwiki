@@ -34,18 +34,18 @@ wrapper.
 
 ## stuff the cgi wrapper does
 
-0. [[genwrapper hooks|plugins/write]] (used by at least cvs and [[git]])
-1. blanks the environment and selectively adds a set of variables
+1. [[genwrapper hooks|plugins/write]] (used by at least cvs and [[git]])
+2. blanks the environment and selectively adds a set of variables
    back
-2. adds an encoding of the `%config` hash to the variable
+3. adds an encoding of the `%config` hash to the variable
    `WRAPPED_OPTIONS` (with `'cgi' => 1` set)
-3. drops real GID and real UID (the webserver's) by overwriting
+4. drops real GID and real UID (the webserver's) by overwriting
    them with the effective values (wrapper file owner)
-4. handles the logic for `CGI_OVERLOAD_DELAY`
-5. takes the CGI lock
-6. handles `wrapper_background_command` (which means handling
+5. handles the logic for `CGI_OVERLOAD_DELAY`
+6. takes the CGI lock
+7. handles `wrapper_background_command` (which means handling
    `git_wrapper_background_command`) (which are not yet documented)
-7. calls `ikiwiki` with no command-line arguments
+8. calls `ikiwiki` with no command-line arguments
 
 `ikiwiki`, called with no command-line arguments, does
 
@@ -54,8 +54,8 @@ wrapper.
 3. checkconfig
 4. checks `$config{cgi}`, evals `IkiWiki::CGI::cgi()`
 
-Without the CGI wrapper, we might not need 1-3 (from the first list above),
-but we would need to implement 4-6, and either set up `WRAPPED_OPTIONS` or
+Without the CGI wrapper, we might not need 1-4 (from the first list above),
+but we would need to implement 5-7, and either set up `WRAPPED_OPTIONS` or
 otherwise pass the necessary arguments.
 
 I wonder if we could move 4-6 from list 1 into `IkiWiki::CGI::cgi()`. I
@@ -67,7 +67,11 @@ are we still saving some heavy lifting with the lock?
 
 *— [[Jon]], 2025-10-02*
 
-## stuff the post-receive hook does
+> note that `IkiWiki::CGI::cgi()` takes the write lock (`lockwiki()`)
+> fairly early on, although _after_ CGI hooks. *— [[Jon]], 2025-10-07*
+
+
+## stuff the post-update hook does
 
 1. takes the commitlock
 2. clears the environment and adds back `PATH`,`HOME` and `WRAPPED_OPTIONS`
@@ -80,3 +84,9 @@ are we still saving some heavy lifting with the lock?
 
 *— [[Jon]], 2025-10-04*
 
+> Replacing the post-update hook is relatively easy. I'm experimenting
+> with this in *opinionated-ikiwiki*, which already wraps the wrapper to
+> do additional container-specific stuff: I've disabled generating the
+> git wrapper, and extended my wrapper-wrapper to call `ikiwiki --setup… --refresh`
+> instead of the wrapper. I'm happy to sacrifice support for `wrapper_background_command`
+> in this configuration. *— [[Jon]], 2025-10-02*
