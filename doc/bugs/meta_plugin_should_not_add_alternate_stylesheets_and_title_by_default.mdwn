@@ -34,3 +34,36 @@ default:
 If we agree on this proposal, I'm willing to provide a patch.
 
 This applies to all versions since c8b4ba3 and until today.
+
+*— sajolida, 2015*
+
+----
+
+I've just come across this bug for the first time whilst checking to see
+if there'd been any discussion about IkiWiki supporting alternate stylesheets.
+I hadn't realised the meta plugin had any kind of support for this. Sorry
+for replying over a decade later…
+
+If the intention indeed was to allow applying some additional style to a
+single page (or sub-set of a wiki), setting "alternate" is a strange way
+to go about it. As I understand it, if the user's browser provides a way
+of selecting an alternate stylesheet, upon selection it will *de-activate*
+the non-alternate sheet. (That's at least how it worked when I played
+about with alternate stylesheets in the late 90s). For this use-case, I'd
+agree that setting rel=stylesheet, such that you could use meta to provide
+_additional_ styling, made much more sense.
+
+There's another use-case for alternate stylesheets: providing a site-wide
+alternative theme. We could, for example, have the default theme for _this_
+site continue to be the "antitheme", but provide actiontabs as an alternate.
+That would not be possible with meta as-is, though, without also finishing
+[[todo/allow site-wide meta definitions]]. To support that use-case, I
+think it would make more sense to implement alternative site-wide theme
+support in another plugin or elsewhere than meta, at least.
+
+So in conclusion I agree with what you suggest, but I need to do a bit of
+checking to see what the impact of changing it over would be for existing
+users, and whether anyone is likely to be bitten by it. I suspect nobody
+is using this feature.
+
+*— [[Jon]], 2025-10-21*
