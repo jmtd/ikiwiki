@@ -230,3 +230,10 @@ index cf7fbe9..e5bafcf 100644
  }
  
 </pre>
+
+> I hadn't seen this TODO until now. I agree it's worth fixing these cases.
+> I've hit some of them in [[opinionated ikiwiki|containers]]. Kudos for
+> persevering with this for so long! I've started reviewing. It would be
+> nice if it had tests. I guess `rcs_update` and `git_commit_info` are
+> exercised somewhat by existing tests. I'll look at that more closely as
+> I go. *— [[Jon]], 2025-10-31*
