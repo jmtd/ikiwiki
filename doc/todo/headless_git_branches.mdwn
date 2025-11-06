@@ -237,3 +237,6 @@ index cf7fbe9..e5bafcf 100644
 > nice if it had tests. I guess `rcs_update` and `git_commit_info` are
 > exercised somewhat by existing tests. I'll look at that more closely as
 > I go. *— [[Jon]], 2025-10-31*
+
+>> Besides new tests, the patch breaks one of the existing ones (`t/git.pm line 101`);
+>> I'll try and investigate further why. *— [[Jon]], 2025-11-06*
