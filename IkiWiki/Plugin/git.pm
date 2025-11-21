@@ -527,7 +527,7 @@ sub git_commit_info ($$;$) {
 	if (run_or_non_in($dir, 'git', 'show-ref', '--quiet', '--verify', '--', 'refs/heads/' . $config{gitmaster_branch}) ) {
 		@raw_lines = run_or_die_in($dir, 'git', 'log', @opts,
 			'--pretty=raw', '--raw', '--abbrev=40', '--always', '-c',
-			'-r', $sha1, '--', '.');
+			'-r', $sha1, '--no-renames', '--', '.');
 
 		while (my $parsed = parse_diff_tree($dir, \@raw_lines)) {
 			push @ci, $parsed;
