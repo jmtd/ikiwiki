@@ -205,7 +205,7 @@ index cf7fbe9..e5bafcf 100644
 +	if (run_or_non_in($dir, 'git', 'show-ref', '--quiet', '--verify', '--', 'refs/heads/' . $config{gitmaster_branch}) ) {
 +		@raw_lines = run_or_die_in($dir, 'git', 'log', @opts,
 +			'--pretty=raw', '--raw', '--abbrev=40', '--always', '-c',
-+			'-r', $sha1, '--', '.');
++			'-r', $sha1, '--no-renames', '--', '.');
 +
 +		while (my $parsed = parse_diff_tree($dir, \@raw_lines)) {
 +			push @ci, $parsed;
@@ -240,3 +240,9 @@ index cf7fbe9..e5bafcf 100644
 
 >> Besides new tests, the patch breaks one of the existing ones (`t/git.pm line 101`);
 >> I'll try and investigate further why. *— [[Jon]], 2025-11-06*
+
+>>> Found it! The issue is that prior to the patch , `git log` was called with
+>>> `--no-renames`, which means the commits which have renames will be parsed
+>>> as having more than one file. After the patch, it wasn't. Addressing that,
+>>> and `t/git.t` is happy. I've altered the inline patch above accordingly,
+>>> and I'm closer to merging in the near future. *— [[Jon]], 2025-11-21*
