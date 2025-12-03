@@ -16,7 +16,8 @@ BEGIN {
 		die $@;
 	}
 }
-use Test::More tests => 26;
+use Test::More tests => 27;
+use Test::Fatal;
 
 BEGIN { use_ok("IkiWiki"); }
 
@@ -142,4 +143,17 @@ IkiWiki::rcs_commit(
 is($#changes, 5);
 is($changes[0]{pages}[0]{"page"}, "unconfigured_author");
 
+# ensure a source repository with 0 commits can be used
+$ENV{GIT_DIR} = "$dir/bare.git";
+system("git", "init", "--initial-branch" , "master");
+delete $ENV{GIT_DIR};
+system("rm", "-rf", $config{srcdir});
+system("git", "clone", "$dir/bare.git", "$config{srcdir}");
+$config{destdir} = "$dir/out";
+is( exception { IkiWiki::rcs_recentchanges(1) },
+	undef,
+	"IkiWiki can work with branches with no commits"
+);
+
+# cleanup
 system "rm -rf $dir";
