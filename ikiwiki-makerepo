@@ -81,10 +81,10 @@ git)
 	# There are better ways to do this, but this works with older
 	# versions of git.)
 	mkdir -p "$repository"
-	(cd "$repository" && git --bare init --shared)
+	(cd "$repository" && git --bare init --shared --initial-branch master)
 
 	cd "$srcdir"
-	git init
+	git init --initial-branch master
 	if [ -z "$(git config user.name)" ]; then
 		git config user.name IkiWiki
 	fi
