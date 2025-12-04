@@ -253,3 +253,4 @@ index cf7fbe9..e5bafcf 100644
 >>>> I've pushed a branch with this fix, and a corresponding test. The test
 >>>> relies upon `Test::Fatal` so before I merge I want to check that this
 >>>> isn't an egregious extra dependency for IkiWiki.  *— [[Jon]], 2025-12-04*
+>>>>> merged. [[done]]. *— [[Jon]], 2025-12-04*
