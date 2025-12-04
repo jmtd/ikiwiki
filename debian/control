@@ -29,6 +29,7 @@ Build-Depends-Indep:
  libxml-simple-perl,
  libxml-twig-perl,
  libyaml-libyaml-perl,
+ libtest-fatal-perl,
  po4a (>= 0.34),
 Maintainer: Simon McVittie <smcv@debian.org>
 Uploaders:
