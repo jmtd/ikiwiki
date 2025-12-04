@@ -21,6 +21,7 @@ BuildRequires:  perl(CGI::FormBuilder)
 BuildRequires:  perl(CGI::Session)
 BuildRequires:  perl(File::MimeInfo)
 BuildRequires:  perl(YAML::XS)
+BuildRequires:  perl(Test::Fatal)
 BuildRequires:  gettext
 BuildRequires:  po4a
 
