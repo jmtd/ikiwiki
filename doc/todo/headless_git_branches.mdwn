@@ -246,3 +246,10 @@ index cf7fbe9..e5bafcf 100644
 >>> as having more than one file. After the patch, it wasn't. Addressing that,
 >>> and `t/git.t` is happy. I've altered the inline patch above accordingly,
 >>> and I'm closer to merging in the near future. *— [[Jon]], 2025-11-21*
+
+[[!tag patch]]
+[[!template id=gitbranch author="[[Jon]]" branch=jon/git-empty-branches]]
+
+>>>> I've pushed a branch with this fix, and a corresponding test. The test
+>>>> relies upon `Test::Fatal` so before I merge I want to check that this
+>>>> isn't an egregious extra dependency for IkiWiki.  *— [[Jon]], 2025-12-04*
