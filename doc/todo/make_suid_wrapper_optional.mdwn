@@ -90,3 +90,6 @@ are we still saving some heavy lifting with the lock?
 > git wrapper, and extended my wrapper-wrapper to call `ikiwiki --setup… --refresh`
 > instead of the wrapper. I'm happy to sacrifice support for `wrapper_background_command`
 > in this configuration. *— [[Jon]], 2025-10-02*
+
+>> Alas I've had to back this out as I had created some deadlock situations.
+>> *— [[Jon]], 2026-01-07*
