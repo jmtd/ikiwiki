@@ -1,0 +1,2 @@
+I would like to populate a `summary` property in the items of Atom feeds I generate via [[plugins/inline]],
+with the content I specify via [[plugins/meta]] `description`. — [[Jon]], 2026-01-16
