@@ -34,4 +34,4 @@ index 9b056e0f4..176f91dfe 100644
         <link rel="enclosure" type="<TMPL_VAR TYPE>" href="<TMPL_VAR ENCLOSURE>" length="<TMPL_VAR LENGTH>" />
  </TMPL_IF>
 ```
-[[!tag patch]] — [[Jon]], 2026-01-16
+[[!tag patch]] — [[Jon]], 2026-01-19
