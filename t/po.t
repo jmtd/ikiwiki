@@ -2,6 +2,7 @@
 # -*- cperl-indent-level: 8; -*-
 use warnings;
 use strict;
+use Cwd qw(getcwd);
 use File::Temp qw{tempdir};
 use utf8;
 
@@ -549,5 +550,43 @@ like($output{'utf8.fr'}, qr{
 	L'installation\sde\sTails\sdure\s½\sheure
 	.*
 }sx);
+
+### Integration tests
+
+ok(! system("make -s ikiwiki.out"));
+my @command = (
+        "perl", "-I".getcwd(),
+        qw(
+                  ./ikiwiki.out
+                  --underlaydir=/dev/null
+                  --set underlaydirbase=/dev/null
+                  --templatedir=templates
+                  --no-discussion
+                  --plugin html
+                  --plugin po
+        ),
+        '--set-yaml', 'po_master_language={code: en, name: English}',
+        '--set-yaml', 'po_slave_languages={es: Castellano, fr: Français}',
+        '--set-yaml', 'po_translatable_pages=[html1, html2]',
+        '--set', 'po_translatable_pages="index or test1 or test2 or html1 or html2 or translatable or debian* or utf8"',
+);
+
+sub runiki {
+	my $testdesc=shift;
+	ok((! system(@command, $config{srcdir}, $config{destdir}, @_)), $testdesc);
+}
+sub refreshiki {
+	runiki(shift);
+}
+sub setupiki {
+	ok(! system("rm -rf $config{srcdir}/.ikiwiki $config{destdir}"));
+	runiki(shift, "--rebuild");
+}
+
+setupiki("initial setup");
+refreshiki("initial build");
+ok(! system("touch $config{srcdir}/html1.html"));
+ok(! system("touch $config{srcdir}/html2.html"));
+refreshiki("refreshing");
 
 done_testing;
