@@ -44,9 +44,10 @@ $config{po_slave_languages} = {
 			       es => 'Castellano',
 			       fr => "Français"
 			      };
-$config{po_translatable_pages}='index or test1 or test2 or translatable or debian* or utf8';
+$config{po_translatable_pages}='index or test1 or test2 or html1 or html2 or translatable or debian* or utf8';
 $config{po_link_to}='negotiated';
 IkiWiki::loadplugins();
+ok(IkiWiki::loadplugin('html'), "html plugin loaded");
 ok(IkiWiki::loadplugin('meta'), "meta plugin loaded");
 ok(IkiWiki::loadplugin('po'), "po plugin loaded");
 IkiWiki::checkconfig();
@@ -63,6 +64,8 @@ $pagesources{'test2.es'}='test2.es.po';
 $pagesources{'test2.fr'}='test2.fr.po';
 $pagesources{'test3'}='test3.mdwn';
 $pagesources{'test3.es'}='test3.es.mdwn';
+$pagesources{'html1'}='html1.html';
+$pagesources{'html2'}='html2.html';
 $pagesources{'translatable'}='translatable.mdwn';
 $pagesources{'translatable.fr'}='translatable.fr.po';
 $pagesources{'translatable.es'}='translatable.es.po';
@@ -91,6 +94,8 @@ writefile('test1.mdwn', $config{srcdir},
           "[[!meta title=\"test1 title\"]]\ntest1 content");
 writefile('test2.mdwn', $config{srcdir}, 'test2 content');
 writefile('test3.mdwn', $config{srcdir}, 'test3 content');
+writefile('html1.html', $config{srcdir}, '<h1>html1 content</h1>');
+writefile('html2.html', $config{srcdir}, '<h1>html2 content</h1>');
 writefile('translatable.mdwn', $config{srcdir}, '[[nontranslatable]]');
 writefile('nontranslatable.mdwn', $config{srcdir}, '[[/]] [[translatable]]');
 writefile('debian911356.mdwn', $config{srcdir}, <<EOF);
@@ -208,6 +213,10 @@ ok(IkiWiki::Plugin::po::istranslatable('test2'), "test2 is translatable");
 ok(! IkiWiki::Plugin::po::istranslation('test2'), "test2 is not a translation");
 ok(! IkiWiki::Plugin::po::istranslatable('test3'), "test3 is not translatable");
 ok(! IkiWiki::Plugin::po::istranslation('test3'), "test3 is not a translation");
+ok(IkiWiki::Plugin::po::istranslatable('html1'), "html1 is translatable");
+ok(! IkiWiki::Plugin::po::istranslation('html1'), "html1 is not a translation");
+ok(IkiWiki::Plugin::po::istranslatable('html2'), "html2 is translatable");
+ok(! IkiWiki::Plugin::po::istranslation('html2'), "html2 is not a translation");
 }
 
 ### pofiles
