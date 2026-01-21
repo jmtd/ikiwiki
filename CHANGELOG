@@ -1,9 +1,27 @@
-ikiwiki (3.20250912) UNRELEASED; urgency=medium
+ikiwiki (3.20260201) upstream; urgency=medium
 
+  [ Joe Rayhawk ]
+  * Git.pm: Headless git branches
+
+  [ Jonathan Dowland ]
   * Add CommonMark support to mdwn.pm
   * New plugin: pagespec_aliases
+  * Warn if deprecated html5 option is set
+  * Fix ups for headless git branches
+    * new test (build) dependency: Test::Fatal
+  * Fix reproducible images with ImageMagick 7.1.2.1+
+  * loginselector: remove jquery dependency
+    * Upgrade notice: The highlighted login field is now marked
+      with the CSS class name "login_highlight", instead of having
+      its ID changed to "login_highlight".
 
- -- Jonathan Dowland <jmtd@debian.org>  Thu, 25 Sep 2025 21:07:47 +0100
+  [ Philip Searle ]
+  * Fix AutoSetup with modern readline
+
+  [ intrigeri ]
+  * po: fix incompatibility with po4a 0.73+ and HTML input files
+
+ -- Jonathan Dowland <jmtd@debian.org>  Sun, 01 Feb 2026 09:21:35 +0000
 
 ikiwiki (3.20250501) upstream; urgency=medium
 
