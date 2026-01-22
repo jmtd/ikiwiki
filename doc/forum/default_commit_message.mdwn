@@ -69,3 +69,23 @@ sub editcontent {
 
 1;
 ```
+
+> Interesting problem! Presuming you are using git, the section of the git plugin
+> you would want to influence is in [sub rcs_commit_helper](http://source.ikiwiki.branchable.com/?p=source.git;a=blob;f=IkiWiki/Plugin/git.pm;h=af7695de43071149f6cb258eb42d3df1f21524b4;hb=HEAD#l689). 
+> 
+> It _might_ be possible to do this by writing a separate plugin and using the
+> [[RCS plugin hooks|https://ikiwiki.info/plugins/write/#index76h3]]. I'm not sure
+> exactly how that would interact with the Git plugin also registering those hooks.
+> You might have to wrap some, or all, of the hooks, passing through to the Git
+> plugin. You'd check and set the 'message' field of `@params` before calling the
+> Git plugin implementation of the relevant hooks.
+> 
+> Another approach would be to modify the Git plugin and carry the modified version
+> in your [[libdir|https://ikiwiki.info/plugins/install/]]. However you would then
+> have to track updates to the upstream Git plugin if/when you updated IkiWiki.
+>
+> I'd certainly consider a patch for this functionality in IkiWiki itself.
+> In theory, a solution which worked for any VCS backend would be ideal (perhaps
+> we need another hook), but that
+> might be a much harder change. I'd be surprised if we had many non-git users.
+> — [[Jon]], 2026-01-22
