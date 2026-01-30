@@ -11,10 +11,11 @@ use Term::ReadLine;
 use File::Path;
 use Encode;
 
+my $r=Term::ReadLine->new("ikiwiki");
+
 sub ask ($$) {
 	my ($question, $default)=@_;
 
-	my $r=Term::ReadLine->new("ikiwiki");
 	$r->ornaments("md,me");
 	$r->readline(encode_utf8($question)." ", $default);
 }

@@ -49,7 +49,7 @@ sequester the stuff in one place. Or maybe a waste of time. I don't know!
 
 >> Thanks for the encouragement! I've de-jquery'd the login selector.
 >> Patches in the branch detailed in the template. If anyone is prepared
->> to give this some basic testing that would be appreciated. [[!tag patch]]
+>> to give this some basic testing that would be appreciated.
 *— [[Jon]], 2025-09-16*
 
 ----

@@ -2,6 +2,7 @@
 # -*- cperl-indent-level: 8; -*-
 use warnings;
 use strict;
+use Cwd qw(getcwd);
 use File::Temp qw{tempdir};
 use utf8;
 
@@ -44,9 +45,10 @@ $config{po_slave_languages} = {
 			       es => 'Castellano',
 			       fr => "Français"
 			      };
-$config{po_translatable_pages}='index or test1 or test2 or translatable or debian* or utf8';
+$config{po_translatable_pages}='index or test1 or test2 or html1 or html2 or translatable or debian* or utf8';
 $config{po_link_to}='negotiated';
 IkiWiki::loadplugins();
+ok(IkiWiki::loadplugin('html'), "html plugin loaded");
 ok(IkiWiki::loadplugin('meta'), "meta plugin loaded");
 ok(IkiWiki::loadplugin('po'), "po plugin loaded");
 IkiWiki::checkconfig();
@@ -63,6 +65,8 @@ $pagesources{'test2.es'}='test2.es.po';
 $pagesources{'test2.fr'}='test2.fr.po';
 $pagesources{'test3'}='test3.mdwn';
 $pagesources{'test3.es'}='test3.es.mdwn';
+$pagesources{'html1'}='html1.html';
+$pagesources{'html2'}='html2.html';
 $pagesources{'translatable'}='translatable.mdwn';
 $pagesources{'translatable.fr'}='translatable.fr.po';
 $pagesources{'translatable.es'}='translatable.es.po';
@@ -91,6 +95,8 @@ writefile('test1.mdwn', $config{srcdir},
           "[[!meta title=\"test1 title\"]]\ntest1 content");
 writefile('test2.mdwn', $config{srcdir}, 'test2 content');
 writefile('test3.mdwn', $config{srcdir}, 'test3 content');
+writefile('html1.html', $config{srcdir}, '<h1>html1 content</h1>');
+writefile('html2.html', $config{srcdir}, '<h1>html2 content</h1>');
 writefile('translatable.mdwn', $config{srcdir}, '[[nontranslatable]]');
 writefile('nontranslatable.mdwn', $config{srcdir}, '[[/]] [[translatable]]');
 writefile('debian911356.mdwn', $config{srcdir}, <<EOF);
@@ -208,6 +214,10 @@ ok(IkiWiki::Plugin::po::istranslatable('test2'), "test2 is translatable");
 ok(! IkiWiki::Plugin::po::istranslation('test2'), "test2 is not a translation");
 ok(! IkiWiki::Plugin::po::istranslatable('test3'), "test3 is not translatable");
 ok(! IkiWiki::Plugin::po::istranslation('test3'), "test3 is not a translation");
+ok(IkiWiki::Plugin::po::istranslatable('html1'), "html1 is translatable");
+ok(! IkiWiki::Plugin::po::istranslation('html1'), "html1 is not a translation");
+ok(IkiWiki::Plugin::po::istranslatable('html2'), "html2 is translatable");
+ok(! IkiWiki::Plugin::po::istranslation('html2'), "html2 is not a translation");
 }
 
 ### pofiles
@@ -540,5 +550,43 @@ like($output{'utf8.fr'}, qr{
 	L'installation\sde\sTails\sdure\s½\sheure
 	.*
 }sx);
+
+### Integration tests
+
+ok(! system("make -s ikiwiki.out"));
+my @command = (
+        "perl", "-I".getcwd(),
+        qw(
+                  ./ikiwiki.out
+                  --underlaydir=/dev/null
+                  --set underlaydirbase=/dev/null
+                  --templatedir=templates
+                  --no-discussion
+                  --plugin html
+                  --plugin po
+        ),
+        '--set-yaml', 'po_master_language={code: en, name: English}',
+        '--set-yaml', 'po_slave_languages={es: Castellano, fr: Français}',
+        '--set-yaml', 'po_translatable_pages=[html1, html2]',
+        '--set', 'po_translatable_pages="index or test1 or test2 or html1 or html2 or translatable or debian* or utf8"',
+);
+
+sub runiki {
+	my $testdesc=shift;
+	ok((! system(@command, $config{srcdir}, $config{destdir}, @_)), $testdesc);
+}
+sub refreshiki {
+	runiki(shift);
+}
+sub setupiki {
+	ok(! system("rm -rf $config{srcdir}/.ikiwiki $config{destdir}"));
+	runiki(shift, "--rebuild");
+}
+
+setupiki("initial setup");
+refreshiki("initial build");
+ok(! system("touch $config{srcdir}/html1.html"));
+ok(! system("touch $config{srcdir}/html2.html"));
+refreshiki("refreshing");
 
 done_testing;
