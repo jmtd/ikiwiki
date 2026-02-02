@@ -553,23 +553,37 @@ like($output{'utf8.fr'}, qr{
 
 ### Integration tests
 
-ok(! system("make -s ikiwiki.out"));
-my @command = (
-        "perl", "-I".getcwd(),
-        qw(
-                  ./ikiwiki.out
-                  --underlaydir=/dev/null
-                  --set underlaydirbase=/dev/null
-                  --templatedir=templates
-                  --no-discussion
-                  --plugin html
-                  --plugin po
-        ),
-        '--set-yaml', 'po_master_language={code: en, name: English}',
-        '--set-yaml', 'po_slave_languages={es: Castellano, fr: Français}',
-        '--set-yaml', 'po_translatable_pages=[html1, html2]',
-        '--set', 'po_translatable_pages="index or test1 or test2 or html1 or html2 or translatable or debian* or utf8"',
+my $installed = $ENV{INSTALLED_TESTS};
+
+my @command;
+my @options = (
+	qw(
+		--underlaydir=/dev/null
+		--set underlaydirbase=/dev/null
+		--no-discussion
+		--plugin html
+		--plugin po
+	),
+	'--set-yaml', 'po_master_language={code: en, name: English}',
+	'--set-yaml', 'po_slave_languages={es: Castellano, fr: Français}',
+	'--set-yaml', 'po_translatable_pages=[html1, html2]',
+	'--set', 'po_translatable_pages="index or test1 or test2 or html1 or html2 or translatable or debian* or utf8"',
 );
+
+if ($installed) {
+	@command = ('ikiwiki', @options);
+}
+else {
+	ok(! system("make -s ikiwiki.out"));
+	@command = (
+		"perl", "-I".getcwd(),
+		qw(
+			  ./ikiwiki.out
+			  --templatedir=templates
+		),
+                @options,
+	);
+}
 
 sub runiki {
 	my $testdesc=shift;
