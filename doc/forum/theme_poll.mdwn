@@ -1,8 +1,8 @@
 Existing IkiWiki users: which [[themes]] do you use on your site?
 
 [[!poll 10 "antitheme (i.e., none)"
-17 "actiontabs"
-0 "blueview"
+16 "actiontabs"
+1 "blueview"
 2 "goldtype"
 0 monochrome
 5 "other, including heavily modified versions of the above"
