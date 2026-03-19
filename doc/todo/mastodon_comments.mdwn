@@ -51,3 +51,96 @@ Thoughts? -- [[anarcat]] 2025-03-03
 > I've been wondering about a different approach to Fediverse-enabling an IkiWiki site. Instead of the chicken-and-egg problem of toot-about-post, then update post with toot-id; what if the post itself was a first-class Fediverse object from the start? You could "follow" your blog directly, and re-toot (or toot about) a blog post once that post existed in the Fediverse, which would ideally be as soon as it existed anywhere else. I'm exploring what might be required for this approach, starting with stuff like [Mastodon instance with 6 files](https://justingarrison.com/blog/2022-12-06-mastodon-files-instance/). *— [[Jon]], 2025-05-20*
 
 > > Yeah, that's what I initially thought of doing, but that seemed even harder to implement. That post, for example, mentions "posts don't work", which is the critical part that we actually need here. We'd also need to handle `POST` requests for the /inbox endpoint, which would require CGI (which I'm trying to get rid of in my deployments...). But yeah, this would be pretty awesome! -- [[anarcat]]
+
+# Native ActivityPub implementation notes
+
+So I think it's worth starting a new thread entirely here.
+
+## Current implementation
+
+Above, I copied or [wrote a bunch of Python code](https://gitlab.com/anarcat/feed2exec/-/blob/main/feed2exec/plugins/ikiwikitoot.py) that does this:
+
+ 1. reimplements parts of ikiwiki's parser do figure out stuff like "is this a blog" or "is this a draft"
+ 2. once it decides it's good, post a link to the page to a Mastodon instance through the `toot` binary
+ 3. inject a `[[!mastodon]]` directive in the markdown pointing to that post, which does some javascript magic to fetch comments
+
+I think that kind of sucks, for many reasons:
+
+ 1. it reimplements ikiwiki's logic, poorly, and buggily (although most bugs should be gone now?) legacy, untested code
+ 2. it doesn't actually implement mastodon posting mechanism, requires third-party `toot` code *and* an external mastodon server
+ 3. doesn't actually have a local copy of comments, no control over moderation
+
+So we should look at other options. 
+
+## What would an implementation mean?
+
+Implementing full ActivityPub (AP) for Ikiwiki is a huge challenge, because it's made up of many, many parts, but perhaps we can start small and scope this.
+
+My minimum viable product (MVP) is this:
+
+ 1. on a certain pagespec, post an article to the fediverse, idempotently. this can be done with an external AP server or *behave* as a server, i don't care, whichever is easier
+ 2. on those pagespecs, show replies to the article, ideally as static comments
+
+This looks simple, but the devil is in the details:
+
+ 1. for posting, if we want to do it natively, we need to implement things like "subscriptions" or an "outbox"
+ 2. for local comments, we essentially need to be able to *receive* notices that there are new comments to posts
+
+I have only a rough idea of how this works, but I suspect it can't be done without POST handling, which kicks the CGI in. In my case, this is a problem: I turned this entire thing off because of the abuse and load it was generating, and I am *really* happy about that.
+
+So I think we're sitting at a cross-road here: we either implement full support, in CGI, or delegate it to a separate server. Right now I'm going that latter approach, but maybe there could be a modular way of making this work?
+
+## Other documentation
+
+Here are some interesting links I found while researching this for another project:
+
+- [Mastodon instance with 6 files](https://justingarrison.com/blog/2022-12-06-mastodon-files-instance/): mentioned above, says "posts don't work", so i'm not sure it's sufficient, the files are `.well-known/webfinger`, `followers`, `following`, `user` information, a `banner.jpg` and a `image.jpg`1
+- [A guide to implement ActivityPub in a static site (or any website)](https://maho.dev/2024/02/a-guide-to-implement-activitypub-in-a-static-site-or-any-website/), 9 steps, good guide that covers "notes" and "outbox" (posting), "subscribing" (allows for followers), "inbox" (replies), and "quotes", pretty complete, uses a [rss2outbox](https://github.com/mahomedalid/almost-static-activitypub/tree/main/src/Rss2Outbox) tool to convert RSS into AP posts, uses Javascript for the "subscribe" form, a DotNet (!) implementation for follow/unfollow/reply (this is the bit that requires handling POST)
+- [ActivityPub on a (mostly) static website](https://elvery.net/drzax/activitypub-on-a-mostly-static-website/), good introduction on the basics of the protocol, with direct links to the spec
+- [the W3C spec](https://www.w3.org/TR/activitypub/) and [official website](https://activitypub.rocks/), <https://activitypub.rocks/>
+- [staticpub](https://github.com/lvm/staticpub), a script that bolts on AP suport into an existing site, faces the same problem as we do that it can't handle POST
+- <https://activitypub.academy/>, provides test endpoints for AP
+
+## A Mastodon/ActivityPub MVP server implementation
+
+I think that the TL;DR: of those endpoints is this:
+
+- most endpoints are JSON-LD
+- `.well-known/webfinger`: user information, can be static, therefore easy to implement, without any custom code, technically a pointer to an [Actor](https://www.w3.org/TR/activitypub/#actors) in the spec, another JSON object
+- [`outbox`](https://www.w3.org/TR/activitypub/#outbox): where *our* posts are published
+- [`inbox`](https://www.w3.org/TR/activitypub/#inbox): where we receive replies, and follower's requests through POST requests, we check cryptographic signatures here, here lies dragons
+- [`followers`](https://www.w3.org/TR/activitypub/#followers): a collection of actors that follow us, technically not necessary, but we need to keep track of those anyways to keep them updated with our posts, might as well publish (or keep private!)
+- [`delivery`](https://www.w3.org/TR/activitypub/#delivery): technically not an endpoint, this is the part where *we* post new posts from our `outbox` to the Followers
+
+We need to keep track of those states:
+
+- our identity: this already exists as well
+- our published posts: technically, this already exists in the form of whatever pagespec we have, a bit like how RSS feeds are built from a pagespec. perhaps this would be an addition to the already gargantuan `inline` directive? or another directive? but we need to keep track of which posts we've already posted to the fediverse to avoid duplicating outgoing traffic
+- our followers: a set of URLs (and possibly cached/TOFU public keys?) of where we need to deliver news
+- maybe something about reply users signatures, again TOFU
+- replies: when someone replies, we could create a `comment` object/directive/file to store it, which would allow us a crude mechanism for moderation (just delete the file)
+- blocked users / servers: a set of URLs or servers that we *do not* want to receive comments from (that is *huge*: moderation is a huge challenge in any federation, and the second we start implementing this correctly, we suddenly need to block gab and truth social and so on)
+
+That's the "heavy client" design, where we essentially implement a AP service in Mastodon.
+
+If we figure that out though, I'd certainly kick my CGI back into gear, that sounds pretty awesome.
+
+## A "lighter", "external server" implementation
+
+A "light" design could be essentially reimplementing my hack, but natively, with some improvements:
+
+- when a new post is posted (how do we tell?!), relay the post to an external AP server, essentially implementing the [Mastodon POST API](https://docs.joinmastodon.org/methods/statuses/#create), which it seems we can get away with relying on as a standard, e.g. [plemora implements it with some differences](https://docs-develop.pleroma.social/backend/development/API/differences_in_mastoapi_responses/#statuses), but it is implementation specific... e.g. [misskey has a different API](https://legacy.misskey-hub.net/docs/api/endpoints/notes/create.html)
+- regularly (cron job? javascript sync?) pull comments from posts and add them as `[[!comment]]` files
+- progressive enhancement for javascript-enabled users that would pull the latest comments from the server, possibly triggering the above sync
+
+we need to keep state:
+
+- URL of a status related to the post (currently the `[[!mastodon]]` directive, not sure if that's the best)
+- replies as comments, including *deleted* comments (not sure how to track that)
+- API token
+
+This seems *much* simpler, but the devil is in the details.
+
+Either way, I'm not super excited about implementing this, to be quite honest. My days of wanting to read (let alone write) Perl code are far behind me, so I'm not sure I'll have much energy to do this.
+
+I did want to look into this problem for other reasons and figured this was as good place as any to do this! I hope that helps... -- [[users/anarcat]]
