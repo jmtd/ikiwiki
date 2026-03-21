@@ -144,3 +144,5 @@ This seems *much* simpler, but the devil is in the details.
 Either way, I'm not super excited about implementing this, to be quite honest. My days of wanting to read (let alone write) Perl code are far behind me, so I'm not sure I'll have much energy to do this.
 
 I did want to look into this problem for other reasons and figured this was as good place as any to do this! I hope that helps... -- [[users/anarcat]]
+
+> I really appreciate you sharing your notes on this, thanks! *— [[Jon]], 2026-03-21*
