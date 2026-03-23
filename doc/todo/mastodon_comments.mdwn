@@ -147,6 +147,14 @@ If we figure that out though, I'd certainly kick my CGI back into gear, that sou
 > 
 > *—[[Jon]], 2026-03-23*
 
+> > Regarding state, I am not sure about introducing a new database for this, but perhaps 
+> > you're right that using git or the existing DB could fail to scale correctly... I still 
+> > really like the idea of storing the comments in .comments file though...
+> >
+> > Re JSON-LD + Perl, I wouldn't worry about it too much. The data is *technically* JSON-LD, but really, it's just JSON and the dereferencing can be done outside of a JSON-LD implementation, from what I understand. That said, I *did* look quickly and there's a `libjsonld-perl` package in Debian which is [this CPAN package](https://metacpan.org/pod/JSONLD), so that should be fine.
+> >
+> > -- [[anarcat]]
+
 ## A "lighter", "external server" implementation
 
 A "light" design could be essentially reimplementing my hack, but natively, with some improvements:
@@ -168,3 +176,5 @@ Either way, I'm not super excited about implementing this, to be quite honest. M
 I did want to look into this problem for other reasons and figured this was as good place as any to do this! I hope that helps... -- [[users/anarcat]]
 
 > I really appreciate you sharing your notes on this, thanks! *— [[Jon]], 2026-03-21*
+
+> > You're welcome! Happy it helps! :)
