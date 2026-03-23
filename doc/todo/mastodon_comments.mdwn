@@ -127,6 +127,26 @@ That's the "heavy client" design, where we essentially implement a AP service in
 
 If we figure that out though, I'd certainly kick my CGI back into gear, that sounds pretty awesome.
 
+> for an MVP, if we statically generate `.well-known/...` then I think we restrict this
+> to single user, and to deployments at the root of a domain. Which I think is fine.
+>
+> For POST handling via CGI (and caveat I haven't looked at this much yet at all!) I think
+> something we would have to do is release all the normal ikiwiki locks as early as possible,
+> assuming we can avoid needing to write (or possibly read) any existing ikiwiki data to
+> respond to the POST request. If we need to maintain state for Mastodon, I would probably
+> look to store it in a completely independent place, perhaps an sqlite db under `.ikiwiki`,
+> and not use the existing global ikiwiki locks to manage it. (Sadly choosing sqlite still
+> makes it our responsibility to manage spin locking for writes, I think.) This way all the
+> Fediverse server communication handling will not block on other ikiwiki activity and vice
+> versa. I don't think Ikiwiki's global lock approach would scale to Fediverse levels of
+> parallelism.
+> 
+> RE Perl, I'm not as burnt out on it as you ;) but I'd happily consider using
+> [[plugins/write/external]], especially if there is a lack of JSON-LD libraries in Perl already
+> (haven't looked).
+> 
+> *—[[Jon]], 2026-03-23*
+
 ## A "lighter", "external server" implementation
 
 A "light" design could be essentially reimplementing my hack, but natively, with some improvements:
