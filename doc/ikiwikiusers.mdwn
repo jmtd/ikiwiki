@@ -50,7 +50,7 @@ Projects & Organizations
   * [Homebase](http://support.homebase.dk/)
   * [Bitbase](http://support.bitbase.dk/) ([source](http://source.bitbase.dk/))
   * [Børneuniversitetet](http://support.borneuni.dk/) ([source](http://source.borneuni.dk/))
-* [CampusGrün Hamburg](http://www.campusgruen.org/)
+* [CampusGrün Hamburg](http://archiv.campusgruen.org/) (archived site)
 * The [awesome window manager homepage](http://awesome.naquadah.org/)
 * [notqmail](https://notqmail.org)
 * [vcs-home](http://vcs-home.madduck.net)
