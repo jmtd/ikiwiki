@@ -5,3 +5,6 @@ When building the doc-wiki from `./doc`, the style.css overrides the copy in the
 To resolve this I want to move `style.css` out of `./doc` and rejig the necessary machinery so things continue to work as they should.
 
 *­— [[Jon]], 2025-06-02*
+
+[[done]] in `a7f24e6d7eb2f43473e9971e4b113c556ab3efaa`. 
+*­— [[Jon]], 2026-08-14*
