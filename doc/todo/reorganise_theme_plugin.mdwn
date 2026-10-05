@@ -20,7 +20,7 @@ get a great idea of what a theme looks like.
 
 ## proposal
 
-Either remove the additional stylesheet functionality from [[meta]] completely,
+Either remove the additional stylesheet functionality from [[plugins/meta]] completely,
 or re-work it as proposed to not use "alternate". I'm leaning towards the former
 because I can't see a need for adding a stylesheet via meta that isn't addressed
 by support for `local.css`.
