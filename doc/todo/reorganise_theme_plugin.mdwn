@@ -35,7 +35,12 @@ stylesheet, in between `style` and `local`.
 Extend [[plugins/theme]] to support configuring a list of alternate themes. The named
 themes will be included into site builds and into page sources as "alternate
 stylesheets". Users can then select an alternate theme for such sites (Firefox
-has built in UI for this, I don't know about other browsers).
+has built in UI for this, I don't know about other browsers). E.g.
+
+    theme: actiontabs
+    alternate_themes:
+    - goldtype
+    - monochrome
 
 Reconfigure <https://ikiwiki.info> to name all shipped themes as alternate styles.
 This preserves the choice to have the default style the "anti-theme", but also
