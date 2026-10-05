@@ -29,10 +29,10 @@ Do not concatenate the base style and theme styles in IkiWiki build. The theme
 stylesheets should be shipped in their source form. This is a minor simplification
 to the build.
 
-Adjust [[theme]] so that the selected theme is added to `page.tmpl` as a third
+Adjust [[plugins/theme]] so that the selected theme is added to `page.tmpl` as a third
 stylesheet, in between `style` and `local`.
 
-Extend [[theme]] to support configuring a list of alternate themes. The named
+Extend [[plugins/theme]] to support configuring a list of alternate themes. The named
 themes will be included into site builds and into page sources as "alternate
 stylesheets". Users can then select an alternate theme for such sites (Firefox
 has built in UI for this, I don't know about other browsers).
