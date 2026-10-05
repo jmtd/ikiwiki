@@ -56,4 +56,4 @@ done by using "alternate stylesheets" (I do this on <https://jmtd.net>),  but
 using that mechanism for both theme choices and dark/light mode per-theme would
 result in a long list.
 
-­— [[Jon]], 2026-09-05*
+*— [[Jon]], 2026-09-05*
