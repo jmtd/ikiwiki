@@ -17,16 +17,17 @@ My current focus is working upstream.
 This is an unorganised and (mostly) unordered stream-of-thought list of the things
 I'm interested in addressing at the moment.
 
+Maintain the project’s stability and backwards compatibility for existing users;
 Review all unreviewed [[patches|patch]];
-triage all the Debian bugs and make sure upstream issues are forwarded to issues
-recorded here;
+[[todo/javascript management]];
 [[todo/reconsider jquery]];
 an approach for [[todo/mastodon comments]];
-maintain the project’s stability and backwards compatibility for existing users;
 make ikiwiki more attractive to people looking for SSGs;
 more prominent / support bits and pieces from IndieWeb;
 shrink the delta between ikiwiki and the opinionated-ikiwiki container:
-make setuid  wrappers optional.
+[[todo/make suid wrapper optional]];
+triage all the Debian bugs and make sure upstream issues are forwarded to issues
+recorded here.
 
 ## historic
 
