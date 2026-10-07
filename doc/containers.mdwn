@@ -15,4 +15,5 @@ There are at least three unofficial container distributions of IkiWiki:
    based on Debian 13, and Apache httpd,
    by [[users/Jon]]
 
-These can be used with a container runtime such as [Docker](https://www.docker.com/).
+These can be used with a container runtime such as [Docker](https://www.docker.com/)
+or [Podman](https://podman.io/).
