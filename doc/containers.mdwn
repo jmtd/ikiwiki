@@ -12,7 +12,7 @@ There are at least three unofficial container distributions of IkiWiki:
 
  * [opinionated-ikiwiki](https://quay.io/repository/jdowland/opinionated-ikiwiki)
    ([source on GitHub](https://github.com/jmtd/opinionated-ikiwiki/)),
-   based on Debian 10, and lighttpd,
+   based on Debian 13, and Apache httpd,
    by [[users/Jon]]
 
 These can be used with a container runtime such as [Docker](https://www.docker.com/).
