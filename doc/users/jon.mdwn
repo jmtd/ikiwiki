@@ -17,16 +17,10 @@ My current focus is working upstream.
 This is an unorganised and (mostly) unordered stream-of-thought list of the things
 I'm interested in addressing at the moment.
 
-1. Move the basic `style.css` out of `./doc`, such that <https://ikiwiki.info>
-can be rebuilt without overwriting the `lightdark` theme (fixing optional dark
-mode on the main site). Branch `mv-antitheme-from-doc`.
-
 Review all unreviewed [[patches|patch]];
 triage all the Debian bugs and make sure upstream issues are forwarded to issues
 recorded here;
 [[todo/reconsider jquery]];
-[[todo/move_doc__47__style.css]] in order to enable dark mode on
-<https://ikiwiki.info>;
 an approach for [[todo/mastodon comments]];
 maintain the project’s stability and backwards compatibility for existing users;
 make ikiwiki more attractive to people looking for SSGs;
