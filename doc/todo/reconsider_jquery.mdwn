@@ -1,3 +1,18 @@
+TL;DR: An attempt to remove the bundled jquery (and jquery UI) or failing that,
+sequester its use as much as possible, and update the bundled versions if
+possible.
+
+## TODO
+
+ - [X] stop using jquery in login selector
+ - [ ] sequester bundled jquery into attachment underlay
+  - [ ] could this break external plugins?
+ - [ ] what impact has this on the openid plugin
+ - [ ] stop using jquery-ui in [[plugins/attachment]]
+ - [ ] stop using jquery in [[plugins/attachment]]
+
+## Detail
+
 We bundle jquery, currently version jquery 1.6.2 and jquery-ui
 1.8.14 (both from mid-2011).
 
