@@ -1,3 +1,12 @@
+ikiwiki (3.20261010) UNRELEASED; urgency=medium
+
+  * inline: for atom feeds, if the meta description is defined,
+    map it to the atom summary.
+  * Move style.css from doc/ to the basewiki underlay. This unblocked
+    enabling dark mode (via theme) on ikiwiki.info.
+
+ -- Jonathan Dowland <jmtd@debian.org>  Sat, 10 Oct 2026 21:39:12 +0100
+
 ikiwiki (3.20260201) upstream; urgency=medium
 
   [ Joe Rayhawk ]
