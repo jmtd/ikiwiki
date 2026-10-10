@@ -35,3 +35,6 @@ index 9b056e0f4..176f91dfe 100644
  </TMPL_IF>
 ```
 [[!tag patch]] — [[Jon]], 2026-01-19
+
+> I've been using this for most of the year and it's worked well for me,
+> so I'm applying it. [[done]].  — [[Jon]], 2026-10-10

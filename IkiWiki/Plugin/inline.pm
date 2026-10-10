@@ -689,6 +689,10 @@ sub genfeed ($$$$$@) {
 		);
 
 		if (exists $pagestate{$p}) {
+			if (exists $pagestate{$p}{meta}{description}) {
+				eval q{use HTML::Entities};
+				$itemtemplate->param(summary => HTML::Entities::encode_entities($pagestate{$p}{meta}{description}, '<>&'));
+			}
 			if (exists $pagestate{$p}{meta}{guid}) {
 				eval q{use HTML::Entities};
 				$itemtemplate->param(guid => HTML::Entities::encode_numeric($pagestate{$p}{meta}{guid}));
