@@ -8,14 +8,14 @@ since 2008, as well as a number of private instances.
 
  * [[!pagecount pages="bugs/* and !bugs/done and !bugs/discussion and 
 !link(patch) and !link(bugs/done) and !bugs/*/*"
-feedpages="created_after(bugs/no_commit_mails_for_new_pages)"]] open bugs
+feedpages="created_after(bugs/no_commit_mails_for_new_pages)"]] open [[bugs]]
  * [[!pagecount pages="todo/* and !todo/done and !todo/discussion and !link(todo/done)"
-feedpages="created_after(bugs/no_commit_mails_for_new_pages)"]] TODO items
+feedpages="created_after(bugs/no_commit_mails_for_new_pages)"]] [[TODO]] items
  * [[!pagecount pages="""
 (todo/* or bugs/*) and link(patch) and !link(bugs/done) and
 !link(todo/done) and !link(reviewed) and !*/Discussion
 """
-]] unreviewed patches
+]] unreviewed [[patch]]es
 
 ## contributions
 
