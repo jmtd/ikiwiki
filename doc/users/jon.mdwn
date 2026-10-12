@@ -4,6 +4,19 @@ I've been using IkiWiki for [my personal site](https://jmtd.net/)
 since 2008, as well as a number of private instances.
 [[I joined the IkiWiki maintainers in 2024|contact]].
 
+## dashboard
+
+ * [[!pagecount pages="bugs/* and !bugs/done and !bugs/discussion and 
+!link(patch) and !link(bugs/done) and !bugs/*/*"
+feedpages="created_after(bugs/no_commit_mails_for_new_pages)"]] open bugs
+ * [[!pagecount pages="todo/* and !todo/done and !todo/discussion and !link(todo/done)"
+feedpages="created_after(bugs/no_commit_mails_for_new_pages)"]] TODO items
+ * [[!pagecount pages="""
+(todo/* or bugs/*) and link(patch) and !link(bugs/done) and
+!link(todo/done) and !link(reviewed) and !*/Discussion
+"""
+]] unreviewed patches
+
 ## contributions
 
 I've worked on a few different issues and bugs over the years (they
