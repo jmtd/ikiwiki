@@ -1,4 +1,4 @@
-[[!meta title="Jonathan Dowland"]][[!toc levels=2]]
+[[!meta title="Jonathan Dowland"]]
 
 I've been using IkiWiki for [my personal site](https://jmtd.net/)
 since 2008, as well as a number of private instances.
