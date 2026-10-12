@@ -1,0 +1,3 @@
+Visible at e.g. [[bugs/no_commit_mails_for_new_pages]]. I suspect this is a
+consequence of the underlying git repository being re-created and the mtimes
+being reset. *— [[Jon]], 2026-10-12*
