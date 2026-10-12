@@ -54,3 +54,8 @@ Steps 3 and 4 should happen in the same release.
 (2) and only pushed it just now. Rats! It would have been good to get that into
 a stable Debian release. We will have to have at least one IkiWiki release
 before we consider (3) and (4). *— [[Jon]], 2025-05-14*
+
+----
+
+I'd like to look at (3) in the near future. Shout *now* if this will be a problem!
+Do we have _any_ (X)HTML or non-HTML(5) users? *— [[Jon]], 2026-10-12*
