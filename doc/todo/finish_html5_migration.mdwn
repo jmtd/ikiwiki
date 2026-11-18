@@ -1,3 +1,5 @@
+[[!template id=gitbranch branch=jon/templates-no-html5-branching author="[[Jon]]"]]
+
 We should get rid of the html5 config option, remove all the branching around
 it in the templates and unconditionally use the semantic container elements.
 The advantages are twofold: users will get the semantic containers by default

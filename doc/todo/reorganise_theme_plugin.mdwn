@@ -62,3 +62,5 @@ using that mechanism for both theme choices and dark/light mode per-theme would
 result in a long list.
 
 *— [[Jon]], 2026-09-05*
+
+> There's some initial work in my `reorganise-theme` branch. — *[[Jon]], 2026-11-12*
