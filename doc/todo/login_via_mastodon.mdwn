@@ -1,0 +1,11 @@
+OAuth login using dynamic client registration would let a user log in to
+ikiwiki using their mastodon account. Since openid is more or less dead,
+this would be a very useful suppliment to email based login. Making the
+username in ikiwiki comments etc link to their mastodon page would tie in
+nicely to the fediverse community.
+
+This needs little more than oath and a few mastodon specific API calls.
+Here is a clear and consice description of how to implement it.
+<https://git.sr.ht/~technomancy/flos#fediverse-specific-oauth-flow>
+
+--[[Joey]]
