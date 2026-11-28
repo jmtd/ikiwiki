@@ -64,3 +64,9 @@ result in a long list.
 *— [[Jon]], 2026-09-05*
 
 > There's some initial work in my `reorganise-theme` branch. — *[[Jon]], 2026-11-12*
+
+[[!template id=gitbranch author=jmtd branch=reorganise-theme]]
+
+>> Well that was harder than I thought. The branch is functional now, but needs
+>> some more edge-case work, and docs and tests of course. I'd appreciate any
+>> feedback on the approach. *[[Jon]], 2026-11-28*
