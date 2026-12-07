@@ -1,0 +1,25 @@
+## a Test from the web interface 
+
+I am making a test writing in **markdown** from the web interface, I notice that like mediawiki's source editor, the web interface does not show any visual highlighting for markdown syntax and that the font is quite small by default. 
+
+Anyways, previously I've only edited markdown files (naming them **.md** or **.mdown**) through the terminal, using a terminal text editor called [Micro](https://micro-editor.github.io/). I've installed ikiwiki two times on two different computers, I did not publish anything of what I've made online, not sure if I will do it soon.
+
+I think ikiwiki is an interesting tool that gives you a different perspective of how a wiki can look like, but I also feel like the threshold to understand how it works is quite high for a non technical person.
+
+Personally, I think it looks simple in concept because you can write using **markdown** synthax and link pages [[ikiwki/sandbox]] easily, BUT
+
+/!\ 
+
+Ikiwiki works with other programs like a [Revision Control System](https://ikiwiki.info/rcs/) of your choosing and, if you want to use the web editor, [CGI](https://ikiwiki.info/cgi/), this is  [Another link](https://en.wikipedia.org/wiki/Common_Gateway_Interface).
+
+Even though I had some terminal and linux practical knowledge before trying ikiwiki, as a non technical person I've struggled to understand what would a simple workflow look like before I actually installed the program.
+
+"where to place my files?" 
+
+"How to update the wiki?" 
+
+"How to enable web editing?"
+
+were questions I asked myself on my first setup. I got the hang of how the terminal workflow looks like, but I wouldn't be able to explain it so simply. Basically every time you edit your markdown files in your main folder (which is a git repository) and you [commit your changes](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F), then a default [git hook](https://git-scm.dev/book/en/v2/Customizing-Git-Git-Hooks) updates the .html files of your ikiwiki, without needing to use the ```$ ikiwiki``` command from your terminal. Is this clear? I don't think so, anyway, this rant was just a test and a way for me to share some thoughts :)
+
+In any case, this project is 20 years old now! Happy birthday to ikiwiki! I enjoyed discovering it last year, I think it could have a great unforseen audience of creatives that are trying hard to get away from the AI slop content that is ruining the web.
