@@ -22,4 +22,6 @@ Even though I had some terminal and linux practical knowledge before trying ikiw
 
 were questions I asked myself on my first setup. I got the hang of how the terminal workflow looks like, but I wouldn't be able to explain it so simply. Basically every time you edit your markdown files in your main folder (which is a git repository) and you [commit your changes](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F), then a default [git hook](https://git-scm.dev/book/en/v2/Customizing-Git-Git-Hooks) updates the .html files of your ikiwiki, without needing to use the ```$ ikiwiki``` command from your terminal. Is this clear? I don't think so, anyway, this rant was just a test and a way for me to share some thoughts :)
 
-In any case, this project is 20 years old now! Happy birthday to ikiwiki! I enjoyed discovering it last year, I think it could have a great unforseen audience of creatives that are trying hard to get away from the AI slop content that is ruining the web.
+In any case, this project is 20 years old now! Happy birthday to ikiwiki! I enjoyed discovering it last year, I think it could have a great unforseen audience of creatives that are trying hard to get away from the AI slop content that is ruining the web. 
+
+As I've already mentioned though, the threshold to start using it is quite high in my opinion.
