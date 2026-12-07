@@ -6,7 +6,7 @@ Anyways, previously I've only edited markdown files (naming them **.md** or **.m
 
 I think ikiwiki is an interesting tool that gives you a different perspective of how a wiki can look like, but I also feel like the threshold to understand how it works is quite high for a non technical person.
 
-Personally, I think it looks simple in concept because you can write using **markdown** synthax and link pages [[sandbox]] easily, BUT
+Personally, I think it looks simple in concept because you can write using **markdown** synthax and [[link pages|sandbox]] easily, BUT
 
 /!\ 
 
