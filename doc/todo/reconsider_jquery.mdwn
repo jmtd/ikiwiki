@@ -87,4 +87,4 @@ bibtex2html
 The only one I've found so far with a possible jquery dependency is
 addtag, and it might be a false positive. The rest, I'm yet to check.
 
-*— [[Jon]], 2025-12-08*
+*— [[Jon]], 2026-12-08*
