@@ -112,6 +112,7 @@ Projects & Organizations
 * [[Debian Enhancement Proposals|https://dep-team.pages.debian.net/]]
 * [[Crypt Code Club|https://cryptcodeclub.codeberg.page/]]
 * [[Debian System Administrators|https://dsa.debian.org/]]
+* [FanonRadio wiki](https://wiki.fanon.radio/)
 
 Personal sites and blogs
 ========================
@@ -231,3 +232,4 @@ Personal sites and blogs
 * [cat.chessmuse.com](https://cat.chessmuse.com) - alip's chess blog
 * [wesl.ee](https://wesl.ee)'s personal wiki
 * [Summer Camp Island wiki](https://sumcamisl.neocities.org) (no CGI)
+* [eleni's personal website](https://eleni.fanon.radio/)
