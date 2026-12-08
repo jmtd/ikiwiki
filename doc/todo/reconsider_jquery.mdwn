@@ -71,3 +71,20 @@ sequester the stuff in one place. Or maybe a waste of time. I don't know!
 
 I've merged the de-jqueryification of `loginselector` after performing
 some more testing. Next up, `attachment`… *— [[Jon]], 2025-09-29*
+
+### contrib plugin analysis
+
+I've started working through [[plugins/contrib]] to determine which would
+be affected by (re)moving jquery.js. Whilst doing this, I noticed that
+some of the plugin sources are now lost. I'll think of a way of recording
+that information, probably with a tag.
+
+The following do not have a jquery dependency:
+compile, created in future, datetime cmp, monthcalendar, pageversion,
+parenttag, poetry, redirect, sidebar2, jscalendar, asymptote, bibtex,
+bibtex2html
+
+The only one I've found so far with a possible jquery dependency is
+addtag, and it might be a false positive. The rest, I'm yet to check.
+
+*— [[Jon]], 2025-12-08*
