@@ -7,7 +7,7 @@ possible.
  - [X] stop using jquery in login selector
  - [ ] sequester bundled jquery into attachment underlay
   - [ ] could this break external plugins?
- - [ ] what impact has this on the openid plugin
+ - [X] what impact has this on the openid plugin
  - [ ] stop using jquery-ui in [[plugins/attachment]]
  - [ ] stop using jquery in [[plugins/attachment]]
 
