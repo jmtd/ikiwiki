@@ -1,0 +1,80 @@
+[[!template id=plugin name=coldplunge author="DIVELUX"]]
+[[!tag type/widget]]
+
+This plugin adds two [[ikiwiki/directive]]s for wikis that keep notes on a
+home cold plunge or ice bath (a garage gym wiki, a team or club wiki, a
+build log for a stock-tank tub):
+
+* `plungeice` shows how much ice it takes to bring the water from one
+  temperature to another;
+* `plungetub` shows how much water a tub holds, how much to pour so the level
+  is right once you sit in it, and what the full tub weighs on the floor.
+
+The result is computed when the page is built and written into the page as
+plain HTML: no JavaScript, no network access, no extra Perl modules.
+
+## Usage
+
+    \[[!plungeice gallons=100 from=60 to=50 bag=10]]
+
+renders as
+
+> Ice for the plunge: **about 61 lb of ice (7 bags of 10 lb)**
+>
+> 100 gal of water from 60 °F to 50 °F, plus 20 % for heat from the air, the tub walls and the bather: 9,998 BTU to remove. The melted ice adds about 7.3 gal of water, so leave room below the rim.
+
+Parameters: `gallons` (or `liters` with `unit=metric`), `from` and `to`
+(°F, or °C with `unit=metric`), `bag` (bag size, lb or kg), `loss` (extra
+heat allowance in %, default 20).
+
+    \[[!plungetub shape=rect length=60 width=28 height=26 depth=22 body=170]]
+
+renders as
+
+> Tub water: **142 gal**
+>
+> 189 gal to the brim. A bather of 170 lb displaces about 18 gal, so pour 142 gal: it stands 19 in deep before you get in. Water weight 1,182 lb; with the bather about 116 lb/ft² on the floor under the tub.
+
+Parameters: `shape` (`rect`, `round`/`barrel` with `diameter`, `oval` with
+`length` and `width`), `height` (inside height of the tub), `depth` (the
+water level you want while sitting in it), `body` (bather weight, optional),
+`unit=us` (inches, lb; default) or `unit=metric` (cm, kg). Bad or missing
+values give the usual ikiwiki error box with the reason.
+
+## Method
+
+Heat balance: the water has to lose mass × 4.18 kJ/(kg·K) × the temperature
+drop, plus an allowance for heat that flows in from the air, the tub and the
+bather while the ice melts. Each kilogram of ice takes up heat while it warms
+to 0 °C (2.05 kJ/(kg·K)), while it melts (333.55 kJ) and while the meltwater
+warms to the target. Ice alone cannot take water much below about 33 °F; the
+plugin says so when you ask for colder. For the tub, a seated adult is counted
+as displacing about 0.9 of their weight in water. These are estimates for
+planning, not measurements.
+
+The numbers match the free
+[ice bath ice calculator](https://diveluxwellness.com/tools/ice-bath-ice-calculator/)
+and tub volume calculator by DIVELUX Wellness: the tests compare the Perl
+code with the JavaScript original (the npm package `cold-plunge-calc`) on
+40 000 cases.
+
+## Safety
+
+The plugin prints a short safety line under the ice answer. For general
+education only, not medical advice: start with short sessions, keep your head
+above the water, and do not plunge alone the first times or after alcohol.
+Talk to your doctor before cold exposure, especially if you have a heart
+condition or high blood pressure, are pregnant, or have Raynaud's.
+
+## Download and install
+
+Code and tests: <https://github.com/divelux/ikiwiki-coldplunge> (MIT
+licence). Put
+[coldplunge.pm](https://raw.githubusercontent.com/divelux/ikiwiki-coldplunge/main/IkiWiki/Plugin/coldplunge.pm)
+in `~/.ikiwiki/IkiWiki/Plugin/` (or anywhere in your `libdir`) and add
+`coldplunge` to `add_plugins`; see [[install]]. Optional CSS for `local.css`
+is in the repository. Checked with the Debian packages of ikiwiki 3.20250501
+and 3.20200202.3 (`prove t/` builds a small wiki with the real ikiwiki).
+
+The plugin was written with the help of an AI coding assistant (Claude, by
+Anthropic) and checked by running those tests.
