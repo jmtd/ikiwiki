@@ -25,3 +25,17 @@ were questions I asked myself on my first setup. I got the hang of how the termi
 In any case, this project is 20 years old now! Happy birthday to ikiwiki! I enjoyed discovering it last year, I think it could have a great unforseen audience of creatives that are trying hard to get away from the AI slop content that is ruining the web. 
 
 As I've already mentioned though, the threshold to start using it is quite high in my opinion.
+
+> Hi! Welcome.  I agree that the barrier to entry is very high. I have a few ideas
+> to reduce it but most will take a long time to be ready. I think that,
+> even for technical people, some of the technology stack (CGI, suid wrappers) and
+> flexibility (different ways to configure git) is quite alien. My theory is that
+> (especially younger) tech people might have more familiarity with operating
+> [[containers]]. My _opinionated ikiwiki_ container is an attempt to simplify
+> the experience a little. Out-of-the-box you get one container volume within which all
+> the configuration state lives (the configuration file, the primary git repositories
+> for the wiki source, custom templates, and custom plugins); the web interface is
+> configured and running; you can use Git to access the repositories (over HTTP); 
+> a user-friendly theme is selected. There is still quite a lot of work to do even
+> on the Container to make it simple yet robust.
+> *— [[Jon]], 2026-12-10*
